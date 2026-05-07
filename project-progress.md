@@ -2,6 +2,10 @@
 
 Overall project progress: 65%
 
+Repository:
+- GitHub origin: `https://github.com/rcollier88/game_research_lab.git`
+- Initial checkpoint pushed to `main`.
+
 ## Phase 0 - Product Definition and Prototype Constraints
 
 Status: Complete
@@ -213,3 +217,7 @@ Current hardening notes:
 - `npm run build` reports JS at 3,409.06 kB raw and 1,168.20 kB gzip.
 - Runtime logs include non-failing Three.js deprecation warnings for `Clock` and `PCFSoftShadowMap`.
 - Recommendation: do not optimize immediately; use `hardening-report.md` as the trigger plan before public demo readiness.
+
+Repository checkpoint:
+- Git was initialized locally.
+- Initial commit was pushed to GitHub on `main`.

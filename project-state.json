@@ -2,6 +2,7 @@
   "schema_version": "1.0",
   "project_name": "SimLab - Immersive Gaming Research Lab & Prototype Platform",
   "last_updated": "2026-05-07",
+  "repository_url": "https://github.com/rcollier88/game_research_lab.git",
   "resume_entrypoint": "project-state.json",
   "current_state_summary": "Phase 4 offline sharing is in progress. The app has a Vite React TypeScript shell, React Three Fiber 3D world, object palette, edit/play mode, first-person movement, IndexedDB save/load, local named project slots, schema-versioned scene/session/share payloads, validated scene JSON import/export, reusable research loop schema, scenario template registry, active scenario selector, NPC/POI/portal objective loop, HUD guidance, waypoint markers, dialogue variants, completion summary, structured research log, mock device controls, preset simulated haptic/biometric/neuro events, visible session summary, exportable local research session JSON, offline share package export/import, a documented hardening report for bundle/runtime warnings, and Playwright smoke tests.",
   "overall_progress_percent": 65,
@@ -416,29 +417,35 @@
     {
       "priority": 1,
       "phase_id": "phase_4",
+      "status": "done",
+      "action": "Initial GitHub repository created and pushed to origin/main."
+    },
+    {
+      "priority": 2,
+      "phase_id": "phase_4",
       "status": "pending",
       "action": "Continue manual prototype QA, then pause before cloud/auth unless a specific local-only sharing improvement is needed."
     },
     {
-      "priority": 2,
+      "priority": 3,
       "phase_id": "phase_4",
       "status": "deferred",
       "action": "Use hardening-report.md before public demo to measure production preview timing, inspect bundle composition, and only then decide whether to lazy-load the 3D workspace or split vendor chunks."
     },
     {
-      "priority": 3,
+      "priority": 4,
       "phase_id": "phase_4",
       "status": "pending",
       "action": "Keep managed auth, cloud save, and hosted share links deferred until offline sharing is not enough."
     },
     {
-      "priority": 4,
+      "priority": 5,
       "phase_id": "phase_3",
       "status": "done",
       "action": "Phase 3 complete after manual QA and successful verification."
     },
     {
-      "priority": 5,
+      "priority": 6,
       "phase_id": "phase_2",
       "status": "pending",
       "action": "Add richer dialogue choices later only if user testing shows the current dialogue panel needs more agency."
