@@ -51,7 +51,8 @@
     "starter_scene": "app/src/starterScene.ts",
     "local_storage": "app/src/storage.ts",
     "e2e_tests": "app/tests/prototype.spec.ts",
-    "hardening_report": "hardening-report.md"
+    "hardening_report": "hardening-report.md",
+    "manual_qa_checklist": "manual-qa-checklist.md"
   },
   "phases": [
     {
@@ -255,7 +256,9 @@
         "Scene exports include simlab.scene.v1.",
         "Scene imports reject unsupported future schema versions while preserving compatibility with older unversioned scene files.",
         "Playwright coverage added for offline package export/import, named local project save/load, versioned scene export, and unsupported schema rejection.",
-        "Hardening report added with current bundle measurements, runtime warning inventory, official documentation check, and deferred optimization triggers."
+        "Hardening report added with current bundle measurements, runtime warning inventory, official documentation check, and deferred optimization triggers.",
+        "Manual prototype QA checklist added for user-led browser testing before cloud/auth decisions.",
+        "Visible app progress numbers updated to match project-state.json."
       ],
       "pending_deliverables": [
         {
@@ -424,7 +427,7 @@
       "priority": 2,
       "phase_id": "phase_4",
       "status": "pending",
-      "action": "Continue manual prototype QA, then pause before cloud/auth unless a specific local-only sharing improvement is needed."
+      "action": "Run manual-qa-checklist.md in the browser, capture Pass/Confusing/Fail notes, then decide whether local UX or cloud/auth is the next best investment."
     },
     {
       "priority": 3,

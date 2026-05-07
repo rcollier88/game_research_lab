@@ -327,14 +327,14 @@ function App() {
         <aside className="panel inspector-panel" aria-label="Inspector">
           <div className="panel-heading">
             <p className="eyebrow">Progress</p>
-            <strong>Overall 64%</strong>
+            <strong>Overall 65%</strong>
           </div>
           <div className="progress-stack">
             <ProgressRow label="Phase 0" value={100} />
             <ProgressRow label="Phase 1" value={100} />
             <ProgressRow label="Phase 2" value={100} />
             <ProgressRow label="Phase 3" value={100} />
-            <ProgressRow label="Phase 4" value={50} />
+            <ProgressRow label="Phase 4" value={52} />
           </div>
 
           <div className="divider" />

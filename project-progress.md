@@ -6,6 +6,10 @@ Repository:
 - GitHub origin: `https://github.com/rcollier88/game_research_lab.git`
 - Initial checkpoint pushed to `main`.
 
+Manual QA:
+- User test script: `manual-qa-checklist.md`
+- Recommended next action: run the checklist in the browser and capture `Pass`, `Confusing`, `Fail`, or `Skip` notes before deciding whether to improve local UX or move toward cloud/auth.
+
 ## Phase 0 - Product Definition and Prototype Constraints
 
 Status: Complete
@@ -195,6 +199,8 @@ Completed:
 - Scene exports now include `simlab.scene.v1`.
 - Scene imports reject unsupported future schema versions while still allowing older unversioned scene files.
 - Added `hardening-report.md` with current bundle measurements, runtime warning inventory, official-docs check, and a deferred optimization plan.
+- Added `manual-qa-checklist.md` for user-led browser testing.
+- Updated visible app progress numbers to match the project tracker: Overall 65%, Phase 4 52%.
 
 Pending:
 - Continue manual prototype QA, then decide whether to pause before cloud/auth planning or add one more local-only sharing feature.
