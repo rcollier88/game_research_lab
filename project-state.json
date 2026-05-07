@@ -1,0 +1,475 @@
+{
+  "schema_version": "1.0",
+  "project_name": "SimLab - Immersive Gaming Research Lab & Prototype Platform",
+  "last_updated": "2026-05-07",
+  "resume_entrypoint": "project-state.json",
+  "current_state_summary": "Phase 4 offline sharing is in progress. The app has a Vite React TypeScript shell, React Three Fiber 3D world, object palette, edit/play mode, first-person movement, IndexedDB save/load, local named project slots, schema-versioned scene/session/share payloads, validated scene JSON import/export, reusable research loop schema, scenario template registry, active scenario selector, NPC/POI/portal objective loop, HUD guidance, waypoint markers, dialogue variants, completion summary, structured research log, mock device controls, preset simulated haptic/biometric/neuro events, visible session summary, exportable local research session JSON, offline share package export/import, a documented hardening report for bundle/runtime warnings, and Playwright smoke tests.",
+  "overall_progress_percent": 65,
+  "active_phase": {
+    "phase_id": "phase_4",
+    "name": "Cloud Save and Sharing",
+    "status": "pending",
+    "progress_percent": 52,
+    "next_recommended_action": "Continue manual prototype QA, then pause before cloud/auth unless a specific local-only sharing improvement is needed."
+  },
+  "resume_workflow": [
+    {
+      "order": 1,
+      "action": "Read AGENTS.md for operating rules."
+    },
+    {
+      "order": 2,
+      "action": "Read project-state.json for current machine-readable state."
+    },
+    {
+      "order": 3,
+      "action": "Read project-progress.md for human-readable phase notes."
+    },
+    {
+      "order": 4,
+      "action": "Read prd.md if product intent or scope needs clarification."
+    },
+    {
+      "order": 5,
+      "action": "Inspect app/package.json and app/src before implementation work."
+    },
+    {
+      "order": 6,
+      "action": "Run npm run build, npm run lint, and npm run test:e2e from app/ before declaring a checkpoint complete."
+    }
+  ],
+  "paths": {
+    "prd": "prd.md",
+    "agent_rules": "AGENTS.md",
+    "human_progress": "project-progress.md",
+    "app_root": "app",
+    "main_app": "app/src/App.tsx",
+    "world_canvas": "app/src/WorldCanvas.tsx",
+    "state_store": "app/src/store.ts",
+    "research_loop_schema": "app/src/researchLoop.ts",
+    "starter_scene": "app/src/starterScene.ts",
+    "local_storage": "app/src/storage.ts",
+    "e2e_tests": "app/tests/prototype.spec.ts",
+    "hardening_report": "hardening-report.md"
+  },
+  "phases": [
+    {
+      "phase_id": "phase_0",
+      "name": "Product Definition and Prototype Constraints",
+      "status": "done",
+      "progress_percent": 100,
+      "required_checks": [
+        {
+          "name": "PRD contains prototype-first decisions",
+          "status": "passing"
+        },
+        {
+          "name": "AGENTS.md contains operating rules",
+          "status": "passing"
+        },
+        {
+          "name": "Phase 1 scope maps to visible prototype work",
+          "status": "passing"
+        }
+      ],
+      "completed_deliverables": [
+        "Open-world/social-world research sandbox selected as first prototype direction.",
+        "First-person controls selected for Phase 1; third-person deferred.",
+        "IndexedDB local save selected for first prototype persistence.",
+        "Controlled starter object library selected before user uploads.",
+        "Advanced VR, haptic, biometric, and brainwave integrations deferred behind simulation."
+      ],
+      "pending_deliverables": []
+    },
+    {
+      "phase_id": "phase_1",
+      "name": "Playable Front-End Shell",
+      "status": "done",
+      "progress_percent": 100,
+      "required_checks": [
+        {
+          "name": "Production build",
+          "command": "npm run build",
+          "working_directory": "app",
+          "status": "passing"
+        },
+        {
+          "name": "Lint",
+          "command": "npm run lint",
+          "working_directory": "app",
+          "status": "passing"
+        },
+        {
+          "name": "Browser smoke tests",
+          "command": "npm run test:e2e",
+          "working_directory": "app",
+          "status": "passing"
+        },
+        {
+          "name": "Local dev server",
+          "url": "http://127.0.0.1:5173/",
+          "status": "passing"
+        }
+      ],
+      "completed_deliverables": [
+        "Vite React TypeScript app scaffolded in app/.",
+        "Three.js / React Three Fiber world renders.",
+        "Starter scene includes ground, path, structure, NPC, light, portal, and point of interest.",
+        "Object palette supports click-to-place editing.",
+        "Edit/play mode toggle exists.",
+        "First-person movement exists in play mode.",
+        "IndexedDB save/load exists.",
+        "Basic NPC, POI, and portal objective loop exists.",
+        "Environment changes visually after haptic test point activation.",
+        "HUD objective guidance exists.",
+        "In-world waypoint markers exist for NPC, haptic test point, and portal.",
+        "Mock device controls exist for haptic pulse, focus, and calm inputs.",
+        "Validated scene JSON import/export exists.",
+        "HUD explains edit and play mode controls.",
+        "Playwright tests cover desktop and mobile Chromium smoke checks."
+      ],
+      "pending_deliverables": [
+        {
+          "name": "Bundle-size hardening plan",
+          "status": "deferred",
+          "next_action": "Before public demo, use hardening-report.md to measure production preview timing and bundle composition, then split or lazy-load 3D/editor code only if startup performance is too slow."
+        }
+      ]
+    },
+    {
+      "phase_id": "phase_2",
+      "name": "Prototype Gameplay Loop",
+      "status": "done",
+      "progress_percent": 100,
+      "required_checks": [
+        {
+          "name": "Production build",
+          "command": "npm run build",
+          "working_directory": "app",
+          "status": "passing"
+        },
+        {
+          "name": "Lint",
+          "command": "npm run lint",
+          "working_directory": "app",
+          "status": "passing"
+        },
+        {
+          "name": "Browser regression tests",
+          "command": "npm run test:e2e",
+          "working_directory": "app",
+          "status": "passing"
+        }
+      ],
+      "completed_deliverables": [
+        "Reusable research loop schema added in app/src/researchLoop.ts.",
+        "Objective rows, HUD prompt, world markers, and interaction handling read from the schema.",
+        "NPC dialogue panel added.",
+        "Research event log added.",
+        "Repeat dialogue variants added for completed objectives.",
+        "Completion summary added for the starter scenario.",
+        "Data-driven scenario template registry added.",
+        "Active scenario selector added.",
+        "Second neuro-focus calibration scenario template added.",
+        "Structured research log entries added with category, source, value, and detail.",
+        "Device event logging added for haptic pulse, focus, and calm changes.",
+        "Playwright coverage expanded for dialogue and research log surfaces."
+      ],
+      "pending_deliverables": []
+    },
+    {
+      "phase_id": "phase_3",
+      "name": "Research Extensions and Device Simulation",
+      "status": "done",
+      "progress_percent": 100,
+      "required_checks": [
+        {
+          "name": "Production build",
+          "command": "npm run build",
+          "working_directory": "app",
+          "status": "passing"
+        },
+        {
+          "name": "Lint",
+          "command": "npm run lint",
+          "working_directory": "app",
+          "status": "passing"
+        },
+        {
+          "name": "Browser regression tests",
+          "command": "npm run test:e2e",
+          "working_directory": "app",
+          "status": "passing"
+        }
+      ],
+      "completed_deliverables": [
+        "Preset simulated haptic, biometric, and neuro event definitions added.",
+        "Store-level simulated device event history added.",
+        "Inspector controls added for triggering preset simulated device events.",
+        "Preset events update mock haptic pulse, focus, and calm signal state.",
+        "Preset events write structured research log entries with channel, value, and detail.",
+        "Scenario steps can define simulated device requirements.",
+        "Neuro Focus Calibration can complete its focus objective when focus reaches 80 or the Focus spike event fires.",
+        "Research session JSON export added with scenario metadata, objective progress, research logs, device state, device event history, and scene snapshot.",
+        "Visible session summary panel added with objective progress, research event count, device event count, and session-only policy.",
+        "Decision recorded: device event history stays session-only and is captured through research session export, not scene save/load.",
+        "Playwright coverage added for simulated preset device event behavior."
+      ],
+      "pending_deliverables": [
+      ]
+    },
+    {
+      "phase_id": "phase_4",
+      "name": "Cloud Save and Sharing",
+      "status": "pending",
+      "progress_percent": 52,
+      "defer_reason": "Cloud, auth, and hosted share links still wait until offline sharing proves useful.",
+      "required_checks": [
+        {
+          "name": "Production build",
+          "command": "npm run build",
+          "working_directory": "app",
+          "status": "passing"
+        },
+        {
+          "name": "Lint",
+          "command": "npm run lint",
+          "working_directory": "app",
+          "status": "passing"
+        },
+        {
+          "name": "Browser regression tests",
+          "command": "npm run test:e2e",
+          "working_directory": "app",
+          "status": "passing"
+        }
+      ],
+      "completed_deliverables": [
+        "Offline share package export added.",
+        "Share package import added through the validated JSON import path.",
+        "Share package includes safety metadata: no scripts, no external assets, offline only.",
+        "Local named project slots added using IndexedDB.",
+        "Project name, saved project selector, save project, and load project controls added.",
+        "Schema version constants added for scene, local project, session, and share package payloads.",
+        "Scene exports include simlab.scene.v1.",
+        "Scene imports reject unsupported future schema versions while preserving compatibility with older unversioned scene files.",
+        "Playwright coverage added for offline package export/import, named local project save/load, versioned scene export, and unsupported schema rejection.",
+        "Hardening report added with current bundle measurements, runtime warning inventory, official documentation check, and deferred optimization triggers."
+      ],
+      "pending_deliverables": [
+        {
+          "name": "Managed auth and cloud save",
+          "status": "deferred",
+          "next_action": "Revisit only when offline sharing is not enough for early testers."
+        },
+        {
+          "name": "Shareable project links",
+          "status": "deferred",
+          "next_action": "Requires hosted storage and access-control decisions."
+        }
+      ]
+    },
+    {
+      "phase_id": "phase_5",
+      "name": "Lightweight Collaboration",
+      "status": "deferred",
+      "progress_percent": 0,
+      "defer_reason": "Real-time collaboration is intentionally deferred until the single-user loop feels good."
+    },
+    {
+      "phase_id": "phase_6",
+      "name": "Public MVP Hardening",
+      "status": "deferred",
+      "progress_percent": 0,
+      "defer_reason": "Public beta hardening should wait until Phase 1 through Phase 3 have validated user value."
+    }
+  ],
+  "verification": {
+    "last_known_good": {
+      "date": "2026-05-07",
+      "checks": [
+        {
+          "command": "npm run build",
+          "working_directory": "app",
+          "status": "passing"
+        },
+        {
+          "command": "npm run lint",
+          "working_directory": "app",
+          "status": "passing"
+        },
+        {
+          "command": "npm run test:e2e",
+          "working_directory": "app",
+          "status": "passing",
+          "details": "26 Playwright checks passed across desktop and mobile Chromium."
+        }
+      ]
+    },
+    "failing_checks": [],
+    "known_warnings": [
+      {
+        "name": "Large production bundle",
+        "status": "deferred",
+        "details": "Vite warns that the 3D runtime chunk is larger than 500 kB after minification. Latest measured output: JS 3,409.06 kB raw and 1,168.20 kB gzip; CSS 7.79 kB raw and 2.08 kB gzip.",
+        "recommended_action": "Accept during local prototype. Before a public demo, use hardening-report.md to measure actual load performance and bundle composition, then apply lazy loading, Vite v8 rolldown code splitting, or dependency trimming as needed. Do not simply raise the warning limit unless measurements show the bundle is acceptable."
+      },
+      {
+        "name": "Three.js deprecation warnings in test server logs",
+        "status": "deferred",
+        "details": "Playwright passes, but local dev-server logs include Three.js warnings for deprecated Clock and PCFSoftShadowMap usage. No direct Clock or PCFSoftShadowMap usage was found in app/src; warnings likely come from current 3D helper/runtime paths.",
+        "recommended_action": "Defer until the next 3D hardening pass unless the warnings become runtime errors. When hardening, inspect R3F/Drei/Rapier usage and current Three.js migration notes before changing controls, timers, shadows, or renderer settings."
+      }
+    ]
+  },
+  "bundle_hardening_plan": {
+    "status": "deferred",
+    "trigger": "Start this before a public demo, when startup performance feels slow, or when Phase 1 UI stabilizes enough that optimization work will not be thrown away.",
+    "report_path": "hardening-report.md",
+    "last_measured": "2026-05-07",
+    "current_warning": "Vite production build reports a JavaScript chunk at 3,409.06 kB minified and 1,168.20 kB gzip.",
+    "recommendation": "Do not optimize this immediately. The prototype needs visible review and manual QA first. Treat this as hardening before external/public demo.",
+    "steps": [
+      {
+        "order": 1,
+        "name": "Measure real impact",
+        "status": "pending",
+        "details": "Record local production preview load time and browser performance timing. Confirm whether the warning is causing a real user-visible delay."
+      },
+      {
+        "order": 2,
+        "name": "Inspect bundle composition",
+        "status": "pending",
+        "details": "Add or temporarily run a bundle visualizer to identify how much comes from Three.js, Drei, Rapier, Playwright-free app code, and local modules."
+      },
+      {
+        "order": 3,
+        "name": "Lazy-load the 3D workspace",
+        "status": "pending",
+        "details": "Use React lazy/dynamic import so non-3D UI and app shell can load before the heavy 3D runtime."
+      },
+      {
+        "order": 4,
+        "name": "Split vendor chunks",
+        "status": "pending",
+        "details": "Use current Vite v8 build.rolldownOptions.output.codeSplitting guidance for large vendors if it improves browser caching and startup behavior."
+      },
+      {
+        "order": 5,
+        "name": "Trim heavy imports",
+        "status": "pending",
+        "details": "Review Drei and physics usage. Replace broad helpers or physics dependencies only if measurement shows meaningful savings without slowing development."
+      },
+      {
+        "order": 6,
+        "name": "Set an explicit budget",
+        "status": "pending",
+        "details": "Define acceptable startup timing and bundle-size thresholds for public demo readiness."
+      }
+    ],
+    "checked_sources": [
+      {
+        "name": "Vite production build docs",
+        "url": "https://vite.dev/guide/build"
+      },
+      {
+        "name": "Vite build options",
+        "url": "https://vite.dev/config/build-options.html"
+      },
+      {
+        "name": "Three.js Clock docs",
+        "url": "https://threejs.org/docs/pages/Clock.html"
+      },
+      {
+        "name": "Three.js Timer docs",
+        "url": "https://threejs.org/docs/pages/Timer.html"
+      },
+      {
+        "name": "Three.js global constants docs",
+        "url": "https://threejs.org/docs/pages/global.html"
+      }
+    ]
+  },
+  "dependency_verification_notes": [
+    {
+      "date": "2026-05-07",
+      "status": "done",
+      "notes": [
+        "Vite v8 build options checked for chunk-size warnings, compressed-size reporting, dynamic import behavior, and rolldown code-splitting direction.",
+        "Three.js Clock and Timer docs checked; Clock is deprecated since r183 and Timer is the documented replacement API.",
+        "Three.js shadow constants checked; defer renderer changes until a dedicated 3D runtime hardening pass because the current warning is non-failing and no direct app use was found."
+      ]
+    },
+    {
+      "date": "2026-05-06",
+      "status": "done",
+      "notes": [
+        "Vite React TypeScript setup checked against official Vite docs.",
+        "React Three Fiber install guidance checked against official R3F docs.",
+        "Drei usage checked against official Drei docs.",
+        "React Three Rapier checked against official pmndrs documentation.",
+        "Playwright installation checked against official Playwright docs."
+      ]
+    }
+  ],
+  "next_actions": [
+    {
+      "priority": 1,
+      "phase_id": "phase_4",
+      "status": "pending",
+      "action": "Continue manual prototype QA, then pause before cloud/auth unless a specific local-only sharing improvement is needed."
+    },
+    {
+      "priority": 2,
+      "phase_id": "phase_4",
+      "status": "deferred",
+      "action": "Use hardening-report.md before public demo to measure production preview timing, inspect bundle composition, and only then decide whether to lazy-load the 3D workspace or split vendor chunks."
+    },
+    {
+      "priority": 3,
+      "phase_id": "phase_4",
+      "status": "pending",
+      "action": "Keep managed auth, cloud save, and hosted share links deferred until offline sharing is not enough."
+    },
+    {
+      "priority": 4,
+      "phase_id": "phase_3",
+      "status": "done",
+      "action": "Phase 3 complete after manual QA and successful verification."
+    },
+    {
+      "priority": 5,
+      "phase_id": "phase_2",
+      "status": "pending",
+      "action": "Add richer dialogue choices later only if user testing shows the current dialogue panel needs more agency."
+    }
+  ],
+  "security_state": {
+    "current_phase_security_status": "passing",
+    "notes": [
+      "No authentication added yet.",
+      "No cloud secrets or API keys required.",
+      "No arbitrary user scripts are executed.",
+      "No user asset uploads are allowed.",
+      "No real hardware APIs are called by simulated device events.",
+      "Scene data is local IndexedDB JSON only."
+    ],
+    "future_security_tasks": [
+      {
+        "name": "Project payload validation",
+        "status": "pending",
+        "trigger": "Before import/share/cloud save."
+      },
+      {
+        "name": "Auth and access control",
+        "status": "deferred",
+        "trigger": "When cloud save or private sharing is introduced."
+      },
+      {
+        "name": "Asset moderation and safe loading",
+        "status": "deferred",
+        "trigger": "When user uploads or external assets are introduced."
+      }
+    ]
+  }
+}
